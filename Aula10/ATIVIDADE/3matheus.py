@@ -1,0 +1,42 @@
+'''
+1. Faça um programa que converta da notação de 24 horas para a notação de 
+12 horas. 
+2. Por exemplo, o programa deve converter 14:25 em 2:25 P.M. 
+3. A entrada é dada em dois inteiros. 
+4. Deve haver pelo menos duas funções: uma para fazer
+a conversão e uma para a saída. 
+5. Registre a informação A.M./P.M. como um 
+valor ‘A’ para A.M. e ‘P’ para P.M. Assim, a função para efetuar as 
+conversões terá um parâmetro formal para registrar se é A.M. ou P.M. 
+Inclua um loop que permita que o usuário repita esse cálculo para novos 
+valores de entrada todas as vezes que desejar.
+'''
+def converte(horas):
+    if horas < 12:
+        periodo = 'A'
+        if horas == 0:
+            horas = 12
+    else:
+        periodo = 'P'
+        if horas > 12:
+            horas -= 12
+    return horas,periodo
+
+def imprime(horas, minutos, periodo):
+    print (f"{horas}:{minutos:02d} {periodo}.M.")
+    
+def main():
+    repetir = 's'
+    while repetir .lower() == 's':
+        horas = int(input("Digite as horas: "))
+        minutos = int(input("Digite as minutos: "))
+        
+        if horas < 0 or  horas >23 or minutos < 0 or minutos > 59:
+            print ("Horario invalido! ")
+        else:
+            horas12, periodo = converte(horas)
+            imprime(horas12,minutos, periodo)
+            
+        repetir = input("Deseja continuar: ")
+        
+main()
